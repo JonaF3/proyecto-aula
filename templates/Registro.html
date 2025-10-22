@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crear Cuenta - SocialTime</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/registro.css') }}" />
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="register-wrapper">
+        <!-- Logo and Brand -->
+        <div class="brand-section">
+          <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+          </div>
+          <h1 class="brand-title">SocialTime</h1>
+          <p class="brand-subtitle">Controla tu tiempo en redes sociales</p>
+        </div>
+
+        <!-- Register Form -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Crear Cuenta</h2>
+            <p class="card-description">Regístrate para comenzar a controlar tu tiempo</p>
+          </div>
+          <div class="card-content">
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <!-- Form -->
+            <form id="registerForm" class="form" method="POST" action="{{ url_for('registro') }}">
+              <div class="form-group">
+                <label for="name" class="label">Nombre Completo</label>
+                <input id="name" name="name" type="text" placeholder="Tu nombre completo"  class="input" />
+              </div>
+              <div class="form-group">
+                <label for="email" class="label">Email</label>
+                <input id="email" name="email" type="email" placeholder="tu@email.com"  class="input" />
+              </div>
+              <div class="form-group">
+                <label for="password" class="label">Contraseña</label>
+                <div class="password-input">
+                  <input id="password" name="password" type="password" placeholder="••••••••"  class="input password-field" />
+                  <button type="button" id="togglePassword" class="password-toggle">
+                    👁
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="confirmPassword" class="label">Confirmar Contraseña</label>
+                <div class="password-input">
+                  <input id="confirmPassword" name="confirmPassword" type="password" placeholder="••••••••"  class="input password-field" />
+                  <button type="button" id="toggleConfirmPassword" class="password-toggle">
+                    👁
+                  </button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Crear Cuenta</button>
+            </form>
+            <a href="{{ url_for('index') }}"> <button class=" btn btn-primary" id="volverboton" >Volver al inicio</button> </a>
+
+            <div class="form-footer">
+              <p class="footer-text">
+                ¿Ya tienes una cuenta?
+                <a href="{{ url_for('login') }}" class="footer-link">Inicia sesión aquí</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='JS/registro.js') }}"></script>
+  </body>
+</html>

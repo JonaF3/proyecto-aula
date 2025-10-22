@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/login.css') }}" />
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-wrapper">
+        <!-- Logo and Brand -->
+        <div class="brand-section">
+          <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+          </div>
+          <h1 class="brand-title">SocialTime</h1>
+          <p class="brand-subtitle">Controla tu tiempo en redes sociales</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Iniciar Sesión</h2>
+            <p class="card-description">Ingresa tu email y contraseña para acceder</p>
+          </div>
+          <div class="card-content">
+
+            <!-- Flash messages -->
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <div class="flash-messages">
+                  {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            {% endwith %}
+
+            <form id="loginForm" class="form" method="POST" action="{{ url_for('login') }}">
+              <div class="form-group">
+                <label for="correo" class="label">Email</label>
+                <input id="correo" name="correo" type="email" placeholder="tu@email.com"  class="input" />
+              </div>
+              <div class="form-group">
+                <label for="contrasena" class="label">Contraseña</label>
+                <div class="password-input">
+                  <input id="contrasena" name="contrasena" type="password" placeholder="••••••••"  class="input password-field" />
+                  <button type="button" id="togglePassword" class="password-toggle">👁</button>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+            </form>
+            <a href="{{ url_for('index') }}"> <button class=" btn btn-primary" id="volverboton" >Volver al inicio</button> </a>
+
+            <div class="form-footer">
+              <p class="footer-text">
+                ¿No tienes una cuenta?
+                <a href="{{ url_for('registro') }}" class="footer-link">Regístrate aquí</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='JS/login.js') }}"></script>
+  </body>
+</html>

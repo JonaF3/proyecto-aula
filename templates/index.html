@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SocialTime - Controla tu tiempo digital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='Css/index.css') }}" />
+  </head>
+  <body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-background"></div>
+      <div class="container">
+        <div class="hero-content">
+          <!-- Logo -->
+          <div class="logo-container">
+            <div class="logo">
+              <svg
+                class="logo-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12,6 12,12 16,14" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="main-title">
+            <span class="gradient-text">SocialTime</span>
+          </h1>
+
+          <p class="main-description">
+            Controla y monitorea el tiempo que pasas en redes sociales. Toma el
+            control de tu tiempo digital.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="cta-buttons">
+            <button class="btn btn-primary" onclick="navigateToRegister()">
+              Comenzar Gratis
+            </button>
+            <button class="btn btn-outline" onclick="navigateToLogin()">
+              Iniciar Sesión
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section">
+      <div class="container">
+        <div class="features-header">
+          <h2 class="features-title">¿Por qué elegir SocialTime?</h2>
+          <p class="features-description">
+            Herramientas poderosas para ayudarte a desarrollar una relación más
+            saludable con las redes sociales
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Feature 1 -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12,6 12,12 16,14" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Seguimiento Preciso</h3>
+            <p class="feature-description">
+              Monitorea el tiempo exacto que pasas en YouTube, Facebook,
+              Instagram, WhatsApp, Twitter y TikTok
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Estadísticas Detalladas</h3>
+            <p class="feature-description">
+              Visualiza gráficos y estadísticas de tu uso diario, semanal y
+              total para cada plataforma
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
+              </svg>
+            </div>
+            <h3 class="feature-title">Control Personal</h3>
+            <p class="feature-description">
+              Tus datos son privados y seguros. Toma decisiones informadas sobre
+              tu tiempo digital
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <svg
+              class="footer-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12,6 12,12 16,14" />
+            </svg>
+            <span class="footer-title">SocialTime</span>
+          </div>
+          <p class="footer-text">
+            © 2024 SocialTime. Controla tu tiempo digital de manera
+            inteligente.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='JS/index.js') }}"></script>
+  </body>
+</html>
